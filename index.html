@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>SBC Ultimate — Киберспортивная База</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Overlay для drawer -->
+    <div id="overlay" class="overlay" onclick="closeDrawer()"></div>
+
+    <!-- Drawer Menu -->
+    <nav id="drawer" class="drawer">
+      <div class="drawer-header">
+        <div class="drawer-logo">SBC</div>
+        <div class="drawer-subtitle">Ultimate Database</div>
+      </div>
+      <div class="drawer-items">
+        <a href="#" class="drawer-item active" onclick="navigate('home'); return false;">
+          <span class="drawer-icon">🏠</span> Главная
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('teams'); return false;">
+          <span class="drawer-icon">👥</span> Команды
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('players'); return false;">
+          <span class="drawer-icon">🎮</span> Игроки
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('rankings'); return false;">
+          <span class="drawer-icon">📊</span> Рейтинги
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('schedule'); return false;">
+          <span class="drawer-icon">📅</span> Расписание
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('tournaments'); return false;">
+          <span class="drawer-icon">🏆</span> Турниры
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('compare'); return false;">
+          <span class="drawer-icon">⚖️</span> Сравнение
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('maps'); return false;">
+          <span class="drawer-icon">🗺️</span> Арены
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('awards'); return false;">
+          <span class="drawer-icon">🥇</span> Награды
+        </a>
+        <a href="#" class="drawer-item" onclick="navigate('storylines'); return false;">
+          <span class="drawer-icon">📰</span> Сторилайны
+        </a>
+      </div>
+      <div class="drawer-footer">
+        <div class="drawer-version">SBC 2026A</div>
+        <div class="drawer-offline">● Оффлайн режим</div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="app-header">
+      <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+      <h1 class="app-title" id="page-title">SBC Ultimate</h1>
+      <button class="search-btn" onclick="toggleSearch()">🔍</button>
+    </header>
+
+    <!-- Search Bar -->
+    <div id="search-bar" class="search-bar collapsed">
+      <input type="text" id="search-input" placeholder="Поиск команд, игроков, турниров..." oninput="handleSearch(this.value)">
+      <button onclick="clearSearch()">✕</button>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+      <!-- Content injected by JS -->
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <a href="#" class="bottom-item active" onclick="navigate('home'); return false;">
+        <span class="bottom-icon">🏠</span>
+        <span class="bottom-label">Главная</span>
+      </a>
+      <a href="#" class="bottom-item" onclick="navigate('teams'); return false;">
+        <span class="bottom-icon">👥</span>
+        <span class="bottom-label">Команды</span>
+      </a>
+      <a href="#" class="bottom-item" onclick="navigate('players'); return false;">
+        <span class="bottom-icon">🎮</span>
+        <span class="bottom-label">Игроки</span>
+      </a>
+      <a href="#" class="bottom-item" onclick="navigate('rankings'); return false;">
+        <span class="bottom-icon">📊</span>
+        <span class="bottom-label">Топ</span>
+      </a>
+      <a href="#" class="bottom-item" onclick="navigate('schedule'); return false;">
+        <span class="bottom-icon">📅</span>
+        <span class="bottom-label">Матчи</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
